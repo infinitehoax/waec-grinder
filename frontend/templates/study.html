@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Study Session{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/study.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="study-container">
+    <div class="session-header">
+        <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="batch-counter">Question 1 of 5</div>
+    </div>
+
+    <div id="question-card" class="question-card">
+        <!-- Question content will be injected here by ui.js -->
+        <div class="loading">Loading questions...</div>
+    </div>
+
+    <div id="feedback-container" class="feedback-container hidden">
+        <!-- Feedback content will be injected here -->
+    </div>
+
+    <div class="action-buttons">
+        <button id="submit-btn" class="btn-primary">Submit Answer</button>
+        <button id="next-btn" class="btn-secondary hidden">Next Question</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{{ url_for('static', filename='js/ui.js') }}"></script>
+{% endblock %}

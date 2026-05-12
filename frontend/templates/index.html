@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Welcome to WAEC Grinder</h1>
+    <p>Choose your study mode and start grinding!</p>
+
+    <div class="stats-overview" id="stats-overview">
+        <!-- Stats will be loaded here from storage.js -->
+    </div>
+
+    <div class="mode-selection">
+        <div class="mode-card">
+            <h2>Objective (OBJ)</h2>
+            <p>Multiple choice questions. Immediate feedback.</p>
+            <button onclick="startGrind('obj')" class="btn-primary">Start OBJ Grind</button>
+        </div>
+        <div class="mode-card">
+            <h2>Theory</h2>
+            <p>Essay questions graded by AI against WAEC rubrics.</p>
+            <button onclick="startGrind('theory')" class="btn-primary">Start Theory Grind</button>
+        </div>
+        <div class="mode-card">
+            <h2>Mixed</h2>
+            <p>A combination of OBJ and Theory questions.</p>
+            <button onclick="startGrind('both')" class="btn-primary">Start Mixed Grind</button>
+        </div>
+    </div>
+
+    <div class="danger-zone">
+        <button id="reset-progress" class="btn-danger">Reset All Progress</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module">
+    import { initStorage, resetStorage, getStats } from "{{ url_for('static', filename='js/storage.js') }}";
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initStorage();
+        updateStatsUI();
+
+        document.getElementById('reset-progress').addEventListener('click', () => {
+            if (confirm('Are you sure you want to reset all your progress? This cannot be undone.')) {
+                resetStorage();
+                updateStatsUI();
+                alert('Progress reset!');
+            }
+        });
+    });
+
+    function updateStatsUI() {
+        const stats = getStats();
+        const statsDiv = document.getElementById('stats-overview');
+        statsDiv.innerHTML = `
+            <div class="stat-item">
+                <span class="stat-label">Total Questions Mastered:</span>
+                <span class="stat-value">${stats.mastered || 0}</span>
+            </div>
+        `;
+    }
+
+    window.startGrind = function(mode) {
+        localStorage.setItem('study_mode', mode);
+        window.location.href = '/study';
+    };
+</script>
+{% endblock %}

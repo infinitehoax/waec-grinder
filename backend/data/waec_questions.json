@@ -1,0 +1,51 @@
+{
+  "subject": "Biology",
+  "obj": [
+    {
+      "id": "obj_001",
+      "question": "Which of the following cellular organelles is the site of energy production?",
+      "options": {
+        "A": "Nucleus",
+        "B": "Mitochondrion",
+        "C": "Ribosome",
+        "D": "Golgi body"
+      },
+      "correct_option": "B",
+      "explanation": "The mitochondrion is known as the powerhouse of the cell."
+    },
+    {
+      "id": "obj_002",
+      "question": "Which of these is responsible for protein synthesis?",
+      "options": {
+        "A": "Nucleus",
+        "B": "Mitochondrion",
+        "C": "Ribosome",
+        "D": "Lysosome"
+      },
+      "correct_option": "C",
+      "explanation": "Ribosomes are the sites of protein synthesis in the cell."
+    }
+  ],
+  "theory": [
+    {
+      "id": "th_001",
+      "main_context": "Question 1: Plant and Animal Cells (Total: 10 Marks)",
+      "sub_questions": [
+        {
+          "sub_id": "th_001_a_i",
+          "label": "1(a)(i)",
+          "question": "What is an organelle?",
+          "rubric": "A specialized subunit/structure within a cell that performs a specific function. Award 2 marks for a complete definition.",
+          "max_marks": 2
+        },
+        {
+          "sub_id": "th_001_a_ii",
+          "label": "1(a)(ii)",
+          "question": "Name two organelles found in a plant cell but not in an animal cell.",
+          "rubric": "Chloroplast, Cell wall, Large central vacuole. Award 1 mark for each correct up to a maximum of 2 marks.",
+          "max_marks": 2
+        }
+      ]
+    }
+  ]
+}
